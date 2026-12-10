@@ -1826,3 +1826,86 @@ a, button { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion:reduce) {
     .space-planet,.orbit-path,.stars,.background::before { animation:none !important; }
 }
+
+
+
+/* =========================================================
+   FREELANCE CLIENT CASE STUDY — JOYEE KOLKATA
+   ========================================================= */
+.freelance-section { position:relative; }
+.client-card {
+    position:relative;
+    overflow:hidden;
+    padding:clamp(22px,4vw,48px);
+    border:1px solid rgba(190,171,139,.2);
+    border-top:2px solid var(--gold);
+    background:linear-gradient(145deg, rgba(23,22,18,.9), rgba(12,13,14,.88));
+    box-shadow:0 22px 65px rgba(0,0,0,.24);
+    backdrop-filter:blur(8px);
+}
+.client-topline {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+}
+.client-kicker,.client-category,.client-status,.client-copy h4,
+.client-highlights strong,.client-tags span,.store-window-bar,
+.store-hero > small,.store-hero > span,.store-categories,.store-automation > span {
+    font-family:"DM Mono",monospace;
+    letter-spacing:.11em;
+}
+.client-kicker,.client-category { color:var(--gold); font-size:10px; }
+.client-status { display:flex;align-items:center;gap:9px;color:var(--gray);font-size:9px; }
+.client-status i,.store-automation i {
+    display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:#a6b98b;box-shadow:0 0 10px rgba(166,185,139,.5);
+}
+.client-main { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:clamp(28px,5vw,64px);padding-top:30px; }
+.client-copy h3 { margin:12px 0 12px;color:var(--white);font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,54px);font-weight:500; }
+.client-description { max-width:680px;color:var(--gray);line-height:1.85;margin-bottom:28px; }
+.client-copy h4 { color:var(--gold-light);font-size:10px;font-weight:500;margin:26px 0 13px; }
+.client-copy ul { padding-left:19px;margin:0;color:#c9c3b8; }
+.client-copy li { padding-left:5px;margin:0 0 11px;line-height:1.75;font-size:13px; }
+.client-highlights { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.client-highlights > div { min-height:112px;padding:15px;border:1px solid rgba(190,171,139,.13);background:rgba(255,255,255,.018); }
+.client-highlights strong { display:block;color:var(--gold);font-size:10px;margin-bottom:10px; }
+.client-highlights span { display:block;color:#e7dfd1;font-size:13px;margin-bottom:6px; }
+.client-highlights small { display:block;color:var(--gray);font-size:11px;line-height:1.6; }
+.client-tags { display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px; }
+.client-tags span { padding:7px 9px;border:1px solid rgba(190,171,139,.2);color:#cbb995;font-size:9px; }
+.client-note { color:rgba(190,184,172,.62);font-size:10px;line-height:1.6;margin:22px 0 0; }
+.client-visual { min-width:0;display:flex;align-items:center; }
+.store-window { width:100%;padding:12px;border:1px solid rgba(190,171,139,.22);background:#111210;box-shadow:0 24px 60px rgba(0,0,0,.32);transform:rotate(1deg); }
+.store-window-bar { display:flex;align-items:center;gap:5px;height:25px;color:#a99b83;font-size:8px; }
+.store-window-bar > span { width:5px;height:5px;border-radius:50%;background:#766c5c; }
+.store-window-bar b { margin-left:auto;font-weight:400; }
+.store-hero { min-height:190px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center;gap:11px;background:radial-gradient(ellipse at 78% 30%,rgba(190,171,139,.23),transparent 35%),linear-gradient(120deg,#27241d,#151718 70%);border:1px solid rgba(190,171,139,.13); }
+.store-hero > small { color:#c5ae83;font-size:8px; }
+.store-hero strong { color:#f0e7d8;font-family:"Playfair Display",serif;font-size:clamp(23px,3vw,36px);font-weight:500;line-height:1.12; }
+.store-hero em { color:#c9ad77;font-weight:500; }
+.store-hero > span { color:#b7aa94;font-size:7px; }
+.store-categories { display:flex;justify-content:space-between;gap:7px;padding:14px 2px;color:#c4b89f;font-size:7px; }
+.store-products { display:grid;grid-template-columns:repeat(3,1fr);gap:8px; }
+.store-product { height:104px;background:linear-gradient(145deg,#6d5942,#25241f 55%,#a58c67); }
+.product-two { background:linear-gradient(145deg,#a68d72,#3b3430 58%,#d0bda0); }
+.product-three { background:linear-gradient(145deg,#3e5550,#182321 55%,#a38b69); }
+.store-automation { margin-top:12px;padding:13px;background:#191a17;border:1px solid rgba(190,171,139,.16); }
+.store-automation > span { display:block;color:#c5ad82;font-size:8px;margin-bottom:10px; }
+.store-automation > div { display:grid;grid-template-columns:8px 1fr;column-gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.05); }
+.store-automation i { width:5px;height:5px;grid-row:span 2; }
+.store-automation b { color:#e2dacb;font-size:10px;font-weight:500; }
+.store-automation small { color:#89877e;font-size:8px; }
+@media(max-width:850px) {
+    .client-main { grid-template-columns:1fr; }
+    .client-visual { max-width:560px;margin:0 auto;width:100%; }
+}
+@media(max-width:520px) {
+    .client-card { padding:20px 16px; }
+    .client-highlights { grid-template-columns:1fr; }
+    .store-categories { flex-wrap:wrap;justify-content:flex-start; }
+    .store-product { height:82px; }
+}
