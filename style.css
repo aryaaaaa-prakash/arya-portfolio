@@ -1529,3 +1529,142 @@ footer { background: rgba(8,8,7,.5); border-top-color: var(--border); }
 @media (prefers-reduced-motion: reduce) {
     .stars, .big-orbit, .floating-dot { animation: none !important; }
 }
+
+
+/* =========================================================
+   NEURAL UNIVERSE — subtle interactive particle field
+   ========================================================= */
+.background {
+    display:block !important;
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    opacity:.82;
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(185,154,97,.075), transparent 48%),
+      linear-gradient(180deg, rgba(9,10,10,.05), rgba(9,10,10,.18));
+}
+#neuralCanvas {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    opacity:.62;
+}
+.stars { display:block !important; opacity:.26; }
+.big-orbit {
+    display:block !important;
+    border-color:rgba(185,154,97,.075);
+    box-shadow:0 0 90px rgba(185,154,97,.018);
+}
+.floating-dot { display:block !important; opacity:.48; }
+.hero-orbit {
+    display:block !important;
+    position:absolute;
+    width:min(44vw,540px);
+    height:min(44vw,540px);
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    opacity:.9;
+    pointer-events:none;
+}
+.hero-orbit > .hero-ring,
+.hero-orbit > .hero-line,
+.hero-orbit > .hero-point { opacity:.22; }
+.neural-globe {
+    position:absolute;
+    width:min(31vw,390px);
+    height:min(31vw,390px);
+    min-width:250px;
+    min-height:250px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    border:1px solid rgba(201,173,119,.22);
+    background:
+      radial-gradient(circle at 34% 28%, rgba(211,183,126,.12), transparent 20%),
+      radial-gradient(circle at 50% 50%, rgba(185,154,97,.09), transparent 56%),
+      radial-gradient(circle at 50% 50%, rgba(7,8,8,.02) 45%, rgba(185,154,97,.075) 70%, transparent 72%);
+    box-shadow:inset 0 0 55px rgba(185,154,97,.07), 0 0 70px rgba(185,154,97,.055);
+    animation:neural-breathe 8s ease-in-out infinite;
+}
+.neural-globe::before,
+.neural-globe::after {
+    content:"";
+    position:absolute;
+    inset:9%;
+    border:1px solid rgba(211,183,126,.25);
+    border-radius:50%;
+    transform:rotateX(67deg) rotateZ(-24deg);
+}
+.neural-globe::after {
+    inset:17% 2%;
+    transform:rotateY(68deg) rotateZ(28deg);
+    border-color:rgba(211,183,126,.18);
+}
+.neural-core {
+    position:absolute;
+    width:24%;
+    height:24%;
+    left:38%;
+    top:38%;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,230,178,.9) 0, rgba(185,154,97,.36) 22%, rgba(185,154,97,.04) 70%, transparent 72%);
+    filter:blur(1px);
+    box-shadow:0 0 35px rgba(211,183,126,.3);
+}
+.neural-node {
+    position:absolute;
+    z-index:2;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#d9bd83;
+    box-shadow:0 0 12px rgba(211,183,126,.8), 0 0 25px rgba(211,183,126,.28);
+}
+.node-a { left:22%; top:26%; }
+.node-b { left:68%; top:19%; width:5px;height:5px; }
+.node-c { right:14%; top:48%; }
+.node-d { right:27%; bottom:18%; width:5px;height:5px; }
+.node-e { left:25%; bottom:22%; }
+.node-f { left:9%; top:53%; width:4px;height:4px; }
+.node-g { left:48%; top:8%; width:4px;height:4px; }
+.node-h { right:7%; top:68%; width:4px;height:4px; }
+.neural-link {
+    position:absolute;
+    height:1px;
+    transform-origin:left center;
+    background:linear-gradient(90deg, transparent, rgba(211,183,126,.5), transparent);
+    opacity:.6;
+}
+.link-a { width:38%; left:24%; top:29%; transform:rotate(19deg); }
+.link-b { width:39%; left:27%; top:73%; transform:rotate(-27deg); }
+.link-c { width:32%; left:59%; top:22%; transform:rotate(65deg); }
+@keyframes neural-breathe {
+    0%,100% { box-shadow:inset 0 0 55px rgba(185,154,97,.06), 0 0 55px rgba(185,154,97,.035); }
+    50% { box-shadow:inset 0 0 70px rgba(185,154,97,.1), 0 0 78px rgba(185,154,97,.08); }
+}
+.hero-main { isolation:isolate; }
+.hero-orbit { z-index:-1; }
+.hero-small, .hero-title, .hero-description, .hero-actions { position:relative; z-index:2; }
+.expertise-card, .skill-box, .project, .experience-card, .education-item {
+    backdrop-filter:blur(3px);
+}
+.project-art, .experience-card, .skill-box, .expertise-card {
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), border-color .5s ease, box-shadow .5s ease;
+}
+.project-art:hover { transform:translateY(-3px); }
+a, button { -webkit-tap-highlight-color:transparent; }
+@media (max-width:750px) {
+    .hero-orbit { width:90vw; height:90vw; opacity:.52; }
+    .neural-globe { width:68vw; height:68vw; min-width:0; min-height:0; }
+    #neuralCanvas { opacity:.42; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .neural-globe { animation:none !important; }
+}
