@@ -261,7 +261,7 @@ document
     });
 
 /* =====================================================
-   NEURAL PARTICLE FIELD — lightweight, responsive canvas
+   DEEP SPACE STARFIELD — lightweight, responsive canvas
 ===================================================== */
 (function () {
     const canvas = document.getElementById("neuralCanvas");
@@ -270,9 +270,7 @@ document
     if (!context) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const points = [];
-    const pointer = { x: -1000, y: -1000 };
+    const stars = [];
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -285,15 +283,16 @@ document
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        points.length = 0;
-        const count = Math.min(74, Math.max(28, Math.round(width * height / 19000)));
+        stars.length = 0;
+        const count = Math.min(110, Math.max(42, Math.round(width * height / 13500)));
         for (let i = 0; i < count; i++) {
-            points.push({
+            stars.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - .5) * .12,
-                vy: (Math.random() - .5) * .12,
-                radius: Math.random() * 1.25 + .55
+                drift: (Math.random() - .5) * .09,
+                radius: Math.random() * 1.15 + .35,
+                phase: Math.random() * Math.PI * 2,
+                twinkle: Math.random() * .35 + .65
             });
         }
     }
@@ -303,44 +302,37 @@ document
             frame = requestAnimationFrame(draw);
             return;
         }
-        if (timestamp - lastFrame < 32) {
+        if (timestamp - lastFrame < 40) {
             frame = requestAnimationFrame(draw);
             return;
         }
         lastFrame = timestamp;
         context.clearRect(0, 0, width, height);
-        const maxDistance = Math.min(150, Math.max(105, width * .12));
 
-        points.forEach((point, index) => {
+        stars.forEach((star, index) => {
             if (!reducedMotion) {
-                point.x += point.vx;
-                point.y += point.vy;
-                if (point.x < -10 || point.x > width + 10) point.vx *= -1;
-                if (point.y < -10 || point.y > height + 10) point.vy *= -1;
+                star.x += star.drift;
+                star.phase += .006;
+                if (star.x < -4) star.x = width + 4;
+                if (star.x > width + 4) star.x = -4;
             }
-            if (finePointer) {
-                const dx = point.x - pointer.x;
-                const dy = point.y - pointer.y;
-                const distance = Math.hypot(dx, dy);
-                if (distance < 105 && distance > 0) {
-                    point.x += dx / distance * .12;
-                    point.y += dy / distance * .12;
-                }
-            }
+            const alpha = star.twinkle * (.72 + Math.sin(star.phase) * .22);
             context.beginPath();
-            context.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
-            context.fillStyle = "rgba(211,183,126,.62)";
+            context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            context.fillStyle = "rgba(232,216,190," + alpha + ")";
             context.fill();
 
-            for (let j = index + 1; j < points.length; j++) {
-                const other = points[j];
-                const distance = Math.hypot(point.x - other.x, point.y - other.y);
-                if (distance < maxDistance) {
+            // A few faint constellation links add depth without turning
+            // the starfield back into a dense neural-network graphic.
+            for (let j = index + 1; j < Math.min(index + 5, stars.length); j++) {
+                const other = stars[j];
+                const distance = Math.hypot(star.x - other.x, star.y - other.y);
+                if (distance < 105 && (index + j) % 4 === 0) {
                     context.beginPath();
-                    context.moveTo(point.x, point.y);
+                    context.moveTo(star.x, star.y);
                     context.lineTo(other.x, other.y);
-                    context.strokeStyle = "rgba(185,154,97," + ((1 - distance / maxDistance) * .15) + ")";
-                    context.lineWidth = .65;
+                    context.strokeStyle = "rgba(198,181,151," + ((1 - distance / 105) * .055) + ")";
+                    context.lineWidth = .55;
                     context.stroke();
                 }
             }
@@ -348,16 +340,6 @@ document
         frame = requestAnimationFrame(draw);
     }
 
-    if (finePointer) {
-        window.addEventListener("pointermove", function (event) {
-            pointer.x = event.clientX;
-            pointer.y = event.clientY;
-        }, { passive: true });
-        window.addEventListener("pointerleave", function () {
-            pointer.x = -1000;
-            pointer.y = -1000;
-        });
-    }
     window.addEventListener("resize", resize, { passive: true });
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden && !frame) frame = requestAnimationFrame(draw);
